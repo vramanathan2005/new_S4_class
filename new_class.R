@@ -11,6 +11,10 @@ setValidity(
     Class = "binary_vector",
     method = function(object) {
         ## Complete this function
+      if (!all(object %in% c(0, 1))) {
+        return("All elements must be 0 or 1.")
+      }
+      TRUE
     }
 )
 
@@ -20,6 +24,11 @@ setAs(
     to = "binary_vector",
     def = function(from) {
         ## Complete this function
+      nums <- as.numeric(from)
+      if (any(is.na(nums)) || !all(nums %in% c(0, 1))) {
+        stop("Character vector must contain only '0' and '1'.")
+      }
+      new("binary_vector", nums)
     }
 )
 
@@ -33,12 +42,21 @@ setAs(
 setGeneric(
     "add_vector",
     ## Complete the rest of the generic function definition
+    function(x, y) standardGeneric("add_vector")
 )
 
 ## Specific method function for adding two binary vectors
 setMethod(
     "add_vector",
     ## Complete the rest of the method function definition
+    signature(x = "binary_vector", y = "binary_vector"),
+    function(x, y) {
+      if (length(x) != length(y)) {
+        stop("Vectors must be of the same length.")
+      }
+      res <- (x + y) %% 2
+      new("binary_vector", res)
+    }
 )
 
 
